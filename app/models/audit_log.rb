@@ -3,14 +3,14 @@ class AuditLog
   include Mongoid::Timestamps
   include SimpleEnum::Mongoid
 
-  field :entity_type
-  field :entity_id
+  field :entity_type, type: String
+  field :entity_id, type: Integer
   as_enum :action_type, {
     create: 0,
     update: 1,
     delete: 2
   }, field: { type: Integer }
-  field :details
+  field :details, type: String
 
   scope :filter_by_date, ->(created_date_gte, created_date_lte) {
     klass = self.all
