@@ -16,8 +16,6 @@ class AuditLogsController < ApplicationController
   end
 
   def search_by_entity
-
-
     return render json: @audit_log_by_entity if @audit_log_by_entity.present?
 
     return render json: { message: "Debes pasar por parámetro el tipo de entidad" } if params[:entity_type].blank?
