@@ -1,6 +1,6 @@
 class AuditLogsController < ApplicationController
   before_action :audit_log, only: [ :show ]
-  before_action :get_audit_log, only: [ :search_by_entity ]
+  before_action :get_audit_log_by_entity, only: [ :search_by_entity ]
 
   # GET /audit_logs or /audit_logs.json
   def index
@@ -16,6 +16,8 @@ class AuditLogsController < ApplicationController
   end
 
   def search_by_entity
+
+
     return render json: @audit_log_by_entity if @audit_log_by_entity.present?
 
     return render json: { message: "Debes pasar por parámetro el tipo de entidad" } if params[:entity_type].blank?
@@ -55,8 +57,11 @@ class AuditLogsController < ApplicationController
       @audit_log = nil
     end
 
-    def get_audit_log
-      @audit_log_by_entity = AuditLog.where(entity_type: params[:entity_type], entity_id: params[:entity_id]) if params[:entity_type].present? && params[:entity_id].present?
+    def get_audit_log_by_entity
+      @audit_log_by_entity = AuditLog.all.where(
+        entity_type: params[:entity_type],
+        entity_id: params[:entity_id]) if params[:entity_type].present? && params[:entity_id].present?
+
     rescue StandardError
       @audit_log_by_entity = nil
     end
